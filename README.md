@@ -557,6 +557,7 @@ v1/{locationId}/{deviceId}/{sensor_id}/{endpoint}
 | `state` | Boolean state (switches, thermostats) |
 | `setState` | Set state command |
 | `aux/*` | Auxiliary/configuration endpoints |
+| `aux/manual` | Press of the device's own switch: `true`/`false`, or `up`/`down` for blinds. Not retained. Send it with `report_manual()` right after the change, only for a person's press |
 
 ### Quality of Service
 

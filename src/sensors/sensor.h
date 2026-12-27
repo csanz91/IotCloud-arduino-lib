@@ -39,6 +39,11 @@ public:
     bool export_data(char *exported_data, size_t size);
     void add_export_data(JsonObject exported_data);
     void construct_topic(char *newTopic, size_t size, const char *endpoint);
+
+    // Tells the backend that a person used the device's own switch or button:
+    // "true" / "false" for on/off, "up" / "down" for blinds. Not retained,
+    // and lost while offline. Never call it for remote or presence changes.
+    void report_manual(const char *value);
 };
 
 #endif // _IOTCLOUD_BASE_SENSOR

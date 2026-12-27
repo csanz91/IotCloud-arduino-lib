@@ -34,6 +34,15 @@ void BaseSensor::construct_topic(char *newTopic, size_t size, const char *endpoi
     snprintf(newTopic, size, "%s%s/%s", _mqtt_header, _sensor_id, endpoint);
 }
 
+void BaseSensor::report_manual(const char *value)
+{
+    if (!_mqtt_client || !_mqtt_client->isConnected())
+        return;
+    char topic[128] = "";
+    construct_topic(topic, sizeof(topic), "aux/manual");
+    _mqtt_client->publish(topic, value, false);
+}
+
 void BaseSensor::init(char *mqtt_header, EspMQTTClient *mqtt_client)
 {
     refresh_sensor_id();
