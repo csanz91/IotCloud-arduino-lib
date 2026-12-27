@@ -33,11 +33,13 @@ void Thermostat::report_state()
 void Thermostat::set_state(bool new_state)
 {
     state = new_state;
+    // Publish the disabled state before turning heating off so the cloud
+    // controller does not see heating=false while state is still true.
+    report_state();
     if (!state && heating)
     {
         set_heating(false);
     }
-    report_state();
 }
 
 void Thermostat::report_heating()
@@ -96,7 +98,8 @@ void Thermostat::init(char *mqtt_header, EspMQTTClient *mqtt_client)
 #ifdef DEBUG
                                IOTCLOUD_LOG_PRINTLN("New heating state received");
 #endif
-                               set_heating(payload.equalsIgnoreCase("true"));
+                               // Never turn heating on while the thermostat is disabled.
+                               set_heating(state && payload.equalsIgnoreCase("true"));
                            });
 
     report_state();
