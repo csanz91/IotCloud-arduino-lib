@@ -427,7 +427,7 @@ public:
 ```
 
 **Subscribes to:**
-- `{mqtt_header}{sensor_id}/aux/setToogle` - Set action ("up", "down", "toogle")
+- `{mqtt_header}{sensor_id}/aux/setToggle` - Set action ("up", "down", "toggle")
 - `{mqtt_header}{sensor_id}/aux/actionTime` - Set action duration (ms)
 
 ## Configuration Mode
